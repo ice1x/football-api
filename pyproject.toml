@@ -10,7 +10,7 @@ readme = "README.md"
 license = "MIT"
 requires-python = ">=3.11"
 authors = [
-    { name = "ice1x" },
+    { name = "ilia iakhin" },
 ]
 keywords = ["football", "soccer", "api", "football-data", "sports"]
 classifiers = [
@@ -29,6 +29,14 @@ dependencies = [
     "pydantic>=2.0",
 ]
 
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+    "respx>=0.22",
+    "ruff>=0.8",
+]
+
 [project.urls]
 Homepage = "https://github.com/ice1x/football-api"
 Documentation = "https://github.com/ice1x/football-api#readme"
@@ -41,6 +49,7 @@ packages = ["football_api"]
 [tool.ruff]
 target-version = "py311"
 line-length = 99
+exclude = [".claude"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "N", "UP", "B", "SIM", "TCH"]

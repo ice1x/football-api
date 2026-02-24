@@ -44,17 +44,13 @@ STANDINGS_JSON = {
         {
             "stage": "REGULAR_SEASON",
             "type": "TOTAL",
-            "table": [
-                {"position": 1, "team": {"id": 57, "name": "Arsenal FC"}, "points": 48}
-            ],
+            "table": [{"position": 1, "team": {"id": 57, "name": "Arsenal FC"}, "points": 48}],
         }
     ],
 }
 SCORERS_JSON = {
     "count": 1,
-    "scorers": [
-        {"player": {"id": 200, "name": "Erling Haaland"}, "goals": 15}
-    ],
+    "scorers": [{"player": {"id": 200, "name": "Erling Haaland"}, "goals": 15}],
 }
 PERSON_JSON = {"id": 200, "name": "Erling Haaland", "position": "Centre-Forward"}
 H2H_JSON = {"aggregates": {"numberOfMatches": 3}, "matches": [MATCH_JSON]}
@@ -117,18 +113,14 @@ class TestFootballClient:
 
     @respx.mock(base_url=BASE_URL)
     def test_get_matches(self, respx_mock: respx.MockRouter) -> None:
-        respx_mock.get("/matches").mock(
-            return_value=httpx.Response(200, json=MATCH_LIST_JSON)
-        )
+        respx_mock.get("/matches").mock(return_value=httpx.Response(200, json=MATCH_LIST_JSON))
         with FootballClient(api_key="test") as c:
             result = c.get_matches()
         assert result.count == 1
 
     @respx.mock(base_url=BASE_URL)
     def test_get_match(self, respx_mock: respx.MockRouter) -> None:
-        respx_mock.get("/matches/12345").mock(
-            return_value=httpx.Response(200, json=MATCH_JSON)
-        )
+        respx_mock.get("/matches/12345").mock(return_value=httpx.Response(200, json=MATCH_JSON))
         with FootballClient(api_key="test") as c:
             result = c.get_match(12345)
         assert result.id == 12345
@@ -178,9 +170,7 @@ class TestFootballClient:
 
     @respx.mock(base_url=BASE_URL)
     def test_get_person(self, respx_mock: respx.MockRouter) -> None:
-        respx_mock.get("/persons/200").mock(
-            return_value=httpx.Response(200, json=PERSON_JSON)
-        )
+        respx_mock.get("/persons/200").mock(return_value=httpx.Response(200, json=PERSON_JSON))
         with FootballClient(api_key="test") as c:
             result = c.get_person(200)
         assert result.name == "Erling Haaland"
@@ -204,9 +194,8 @@ class TestErrorHandling:
         respx_mock.get("/competitions").mock(
             return_value=httpx.Response(403, json={"message": "Forbidden"})
         )
-        with FootballClient(api_key="bad") as c:
-            with pytest.raises(AuthenticationError) as exc_info:
-                c.get_competitions()
+        with FootballClient(api_key="bad") as c, pytest.raises(AuthenticationError) as exc_info:
+            c.get_competitions()
         assert exc_info.value.status_code == 403
 
     @respx.mock(base_url=BASE_URL)
@@ -214,9 +203,8 @@ class TestErrorHandling:
         respx_mock.get("/teams/99999").mock(
             return_value=httpx.Response(404, json={"message": "Not found"})
         )
-        with FootballClient(api_key="test") as c:
-            with pytest.raises(NotFoundError) as exc_info:
-                c.get_team(99999)
+        with FootballClient(api_key="test") as c, pytest.raises(NotFoundError) as exc_info:
+            c.get_team(99999)
         assert exc_info.value.status_code == 404
 
     @respx.mock(base_url=BASE_URL)
@@ -224,18 +212,16 @@ class TestErrorHandling:
         respx_mock.get("/matches").mock(
             return_value=httpx.Response(429, json={"message": "Rate limit exceeded"})
         )
-        with FootballClient(api_key="test") as c:
-            with pytest.raises(RateLimitError):
-                c.get_matches()
+        with FootballClient(api_key="test") as c, pytest.raises(RateLimitError):
+            c.get_matches()
 
     @respx.mock(base_url=BASE_URL)
     def test_server_error(self, respx_mock: respx.MockRouter) -> None:
         respx_mock.get("/matches").mock(
             return_value=httpx.Response(500, json={"message": "Internal server error"})
         )
-        with FootballClient(api_key="test") as c:
-            with pytest.raises(ServerError):
-                c.get_matches()
+        with FootballClient(api_key="test") as c, pytest.raises(ServerError):
+            c.get_matches()
 
 
 # ── Async client tests ────────────────────────────────────────────────────────
@@ -260,9 +246,7 @@ class TestAsyncFootballClient:
 
     @respx.mock(base_url=BASE_URL)
     async def test_get_match(self, respx_mock: respx.MockRouter) -> None:
-        respx_mock.get("/matches/12345").mock(
-            return_value=httpx.Response(200, json=MATCH_JSON)
-        )
+        respx_mock.get("/matches/12345").mock(return_value=httpx.Response(200, json=MATCH_JSON))
         async with AsyncFootballClient(api_key="test") as c:
             result = await c.get_match(12345)
         assert result.id == 12345
@@ -285,9 +269,7 @@ class TestAsyncFootballClient:
 
     @respx.mock(base_url=BASE_URL)
     async def test_get_person(self, respx_mock: respx.MockRouter) -> None:
-        respx_mock.get("/persons/200").mock(
-            return_value=httpx.Response(200, json=PERSON_JSON)
-        )
+        respx_mock.get("/persons/200").mock(return_value=httpx.Response(200, json=PERSON_JSON))
         async with AsyncFootballClient(api_key="test") as c:
             result = await c.get_person(200)
         assert result.name == "Erling Haaland"
