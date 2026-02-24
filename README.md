@@ -1,5 +1,6 @@
 # football-api
 
+[![CI](https://github.com/ice1x/football-api/actions/workflows/ci.yml/badge.svg)](https://github.com/ice1x/football-api/actions/workflows/ci.yml)
 [![PyPI version](https://img.shields.io/pypi/v/football-api)](https://pypi.org/project/football-api/)
 [![PyPI downloads](https://img.shields.io/pypi/dm/football-api)](https://pypi.org/project/football-api/)
 [![Python versions](https://img.shields.io/pypi/pyversions/football-api)](https://pypi.org/project/football-api/)

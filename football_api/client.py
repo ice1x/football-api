@@ -121,15 +121,11 @@ class FootballClient:
 
     def get_competitions(self, *, areas: str | None = None) -> CompetitionListResponse:
         """List competitions, optionally filtered by area IDs (comma-separated)."""
-        return CompetitionListResponse.model_validate(
-            self._get("/competitions", areas=areas)
-        )
+        return CompetitionListResponse.model_validate(self._get("/competitions", areas=areas))
 
     def get_competition(self, competition_id: int | str) -> CompetitionResponse:
         """Get a single competition by ID or code (e.g. ``'PL'``)."""
-        return CompetitionResponse.model_validate(
-            self._get(f"/competitions/{competition_id}")
-        )
+        return CompetitionResponse.model_validate(self._get(f"/competitions/{competition_id}"))
 
     # ── Standings ─────────────────────────────────────────────────────────
 
@@ -368,9 +364,7 @@ class AsyncFootballClient:
 
     # ── Competitions ──────────────────────────────────────────────────────
 
-    async def get_competitions(
-        self, *, areas: str | None = None
-    ) -> CompetitionListResponse:
+    async def get_competitions(self, *, areas: str | None = None) -> CompetitionListResponse:
         """List competitions, optionally filtered by area IDs (comma-separated)."""
         return CompetitionListResponse.model_validate(
             await self._get("/competitions", areas=areas)
