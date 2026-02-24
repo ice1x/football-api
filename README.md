@@ -1,5 +1,10 @@
 # football-api
 
+[![PyPI version](https://img.shields.io/pypi/v/football-api)](https://pypi.org/project/football-api/)
+[![PyPI downloads](https://img.shields.io/pypi/dm/football-api)](https://pypi.org/project/football-api/)
+[![Python versions](https://img.shields.io/pypi/pyversions/football-api)](https://pypi.org/project/football-api/)
+[![License: MIT](https://img.shields.io/pypi/l/football-api)](https://github.com/ice1x/football-api/blob/main/LICENSE)
+
 A minimal Python client for the [football-data.org](https://www.football-data.org) API v4.
 
 Provides both **sync** and **async** interfaces with full type safety via [Pydantic](https://docs.pydantic.dev) models.
